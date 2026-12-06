@@ -1,0 +1,138 @@
+/* rinkhub.live: two static pages, no scripts, no outside resources. */
+:root {
+  --bg: #f4f7fa;
+  --panel: #ffffff;
+  --fg: #14202b;
+  --muted: #52616f;
+  --line: #d5dee6;
+  --accent: #0b63c9;
+  --red: #c8102e;
+  --blue: #1f5fbf;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d141b;
+    --panel: #151e27;
+    --fg: #e8eef3;
+    --muted: #9aa9b6;
+    --line: #26323d;
+    --accent: #6bb1ff;
+    --red: #ef4f66;
+    --blue: #5d9cf0;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.wrap {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0 max(20px, env(safe-area-inset-right, 0px)) 0 max(20px, env(safe-area-inset-left, 0px));
+}
+header.site {
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+header.site .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+  text-decoration: none;
+}
+.brand svg { display: block; }
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  margin-left: 18px;
+  font-size: 0.95rem;
+}
+nav a:first-child { margin-left: 0; }
+nav a:hover, nav a[aria-current="page"] { color: var(--fg); }
+main { padding: 44px 0 56px; }
+h1 {
+  font-size: clamp(1.9rem, 5vw, 2.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px;
+  text-wrap: balance;
+}
+h2 {
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  margin: 40px 0 10px;
+  text-wrap: balance;
+}
+h3 { font-size: 1rem; margin: 22px 0 4px; }
+p { margin: 0 0 14px; }
+.lead { font-size: 1.15rem; color: var(--muted); max-width: 38rem; }
+a { color: var(--accent); }
+ul { padding-left: 1.2em; margin: 0 0 14px; }
+li { margin: 0 0 6px; }
+.rink {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 30px 0 6px;
+}
+.rink .ice { fill: var(--panel); stroke: var(--line); }
+.rink .red { stroke: var(--red); fill: none; }
+.rink .blue { stroke: var(--blue); fill: none; }
+.rink .dot { fill: var(--red); }
+.rink .cam { fill: var(--fg); }
+.rink .hub { fill: var(--accent); }
+.rink .label { fill: var(--muted); font: 600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+.caption { color: var(--muted); font-size: 0.9rem; margin-bottom: 0; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 14px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cards li {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 0;
+}
+.cards strong { display: block; margin-bottom: 2px; }
+.cards span { color: var(--muted); font-size: 0.95rem; }
+.note {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin: 18px 0;
+}
+.note p:last-child { margin-bottom: 0; }
+.updated { color: var(--muted); font-size: 0.95rem; }
+footer.site {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding: 22px 0 max(22px, env(safe-area-inset-bottom, 0px));
+}
+footer.site a { color: var(--muted); }
